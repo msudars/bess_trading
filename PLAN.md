@@ -345,7 +345,7 @@ config run uses it as both evaluator and planner; golden tests unchanged.
 
 ## 6. Status
 - [x] M0 scaffold
-- [ ] M1 golden + perf
+- [x] M1 golden + perf
 - [ ] M2 config / runner / CLI / vintages / live ENTSO-E test
 - [ ] M3 UI MVP (Market Explorer, Run, Compare, Dispatch)
 - [ ] M4 Degradation + Sensitivity pages
