@@ -17,6 +17,9 @@ dependencies = [
     "python-dotenv>=1",
 ]
 
+[project.scripts]
+bess = "bess_trading.cli:app"
+
 [project.optional-dependencies]
 ui = ["streamlit>=1.35", "plotly>=5.20"]
 # matplotlib: only for core/plots.py + scripts/run_backtest.py, both superseded by the UI (M3)
