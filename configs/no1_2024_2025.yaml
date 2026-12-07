@@ -1,0 +1,29 @@
+name: no1_2024_2025
+market:
+  source: entsoe
+  zone: NO_1
+  start: 2024-01-01
+  end: 2025-12-31
+  warmup_days: 8
+battery:
+  power_mw: 1.0
+  energy_mwh: 2.0
+  rte: 0.90
+  soc_min: 0.05
+  soc_max: 0.95
+  grid_fee_charge_eur_mwh: 0.0
+  replacement_cost_eur_per_mwh: 250000
+  eol_soh: 0.80
+backtest:
+  horizon_days: 2
+  prevent_simultaneous: false
+  enforce_hourly_blocks: true
+evaluator: {type: empirical, params: {full_dod_cycles_to_eol: 6000, dod_exponent: 1.5}}
+strategies:
+  - {name: pf_full,     kind: perfect_foresight, planner: {type: none}}
+  - {name: oracle,      kind: rolling, forecaster: {type: oracle},      planner: {type: none}}
+  - {name: persistence, kind: rolling, forecaster: {type: lag_blend, lags: {1: 1.0}}, planner: {type: none}}
+  - {name: lag17,       kind: rolling, forecaster: {type: lag_blend, lags: {1: 0.5, 7: 0.5}}, planner: {type: none}}
+  - {name: lag17_lin,   kind: rolling, forecaster: {type: lag_blend, lags: {1: 0.5, 7: 0.5}},
+     planner: {type: linear, params: {cycle_life_efc: 6000}}}
+benchmark: pf_full
