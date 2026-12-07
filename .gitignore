@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# project
+.venv/
+/data/
+/runs/
+/results/
+*:Zone.Identifier
+*:sec.endpointdlp

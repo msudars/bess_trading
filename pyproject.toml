@@ -1,0 +1,39 @@
+[project]
+name = "bess-trading"
+version = "0.1.0"
+description = "Degradation-aware BESS trading research platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "cvxpy>=1.5",
+    "highspy>=1.7",
+    "entsoe-py>=0.6",
+    "pyarrow>=14",
+    "pydantic>=2",
+    "pyyaml>=6",
+    "typer>=0.12",
+    "python-dotenv>=1",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.35", "plotly>=5.20"]
+# matplotlib: only for core/plots.py + scripts/run_backtest.py, both superseded by the UI (M3)
+dev = ["pytest>=8", "ruff>=0.5", "pre-commit>=3", "nbmake>=1.5", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]  # ruff format owns line length; leftovers are long strings and comments
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the live ENTSO-E API (needs ENTSOE_API_KEY)"]
