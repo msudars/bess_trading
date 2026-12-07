@@ -27,8 +27,8 @@ def synthetic_day_ahead_prices(
     ).tz_convert("UTC")
     loc = idx.tz_convert(MARKET_TZ)
     h = loc.hour + loc.minute / 60.0
-    doy = loc.dayofyear.to_numpy()
-    dow = loc.dayofweek.to_numpy()
+    doy = loc.day_of_year.to_numpy()
+    dow = loc.day_of_week.to_numpy()
     days = (loc.normalize() - loc.normalize()[0]).days.to_numpy()
     nd = days.max() + 1
 
