@@ -347,7 +347,7 @@ config run uses it as both evaluator and planner; golden tests unchanged.
 - [x] M0 scaffold
 - [x] M1 golden + perf
 - [ ] M2 config / runner / CLI / vintages / live ENTSO-E test (all done except the live run: needs ENTSOE_API_KEY)
-- [ ] M3 UI MVP (Market Explorer, Run, Compare, Dispatch)
+- [x] M3 UI MVP (Market Explorer, Run, Compare, Dispatch)
 - [ ] M4 Degradation + Sensitivity pages
 - [ ] M5 SOH plug-in + markets interface
 - [ ] M6 docs + quickstart
