@@ -87,4 +87,9 @@ def ui():
     if not app_py.exists():
         typer.echo("UI not built yet (PLAN M3)", err=True)
         raise typer.Exit(1)
-    raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(app_py)]))
+    cmd = [sys.executable, "-m", "streamlit", "run", str(app_py), "--theme.primaryColor", "#257de0"]
+    raise typer.Exit(subprocess.call(cmd))
+
+
+if __name__ == "__main__":
+    app()
